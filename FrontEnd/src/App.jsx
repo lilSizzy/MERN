@@ -6,6 +6,8 @@ import BookDetailPage from './pages/BookDetailPage';
 import MyBooksPage from './pages/MyBooksPage';
 import SwapRequestsPage from './pages/SwapRequestsPage';
 import SwapDetailsPage from './pages/SwapDetailsPage';
+import MessagesPage from './pages/MessagesPage';
+import ProfilePage from './pages/ProfilePage';
 
 const App = () => {
   return (    
@@ -19,6 +21,9 @@ const App = () => {
         <Route path="/my-books" element={<MyBooksPage />} />
         <Route path="/swaps" element={<SwapRequestsPage />} />
         <Route path="/swaps/:id" element={<SwapDetailsPage />} />
+        <Route path="/messages" element={<MessagesPage />} />
+        <Route path="/messages/:userId" element={<MessagesPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
       </Routes>
     </div>
   )

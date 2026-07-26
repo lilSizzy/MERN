@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import api from "../lib/axios";
 import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
-import { Plus, Edit3, Trash2, BookOpen, AlertCircle, X, Check, Eye } from "lucide-react";
+import { Plus, Edit3, Trash2, BookOpen, X, Check, Eye, ImagePlus } from "lucide-react";
 import { Link } from "react-router";
 
 const MyBooksPage = () => {
@@ -14,7 +14,10 @@ const MyBooksPage = () => {
 
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(() => {
+    const searchParams = new URLSearchParams(location.search);
+    return searchParams.get("add") === "true";
+  });
   const [editingBook, setEditingBook] = useState(null);
 
   // Form Fields
@@ -52,21 +55,12 @@ const MyBooksPage = () => {
     }
 
     if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchMyBooks();
     }
   }, [user, authLoading, navigate]);
 
-  // Handle URL query ?add=true
-  useEffect(() => {
-    const searchParams = new URLSearchParams(location.search);
-    if (searchParams.get("add") === "true") {
-      resetForm();
-      setIsFormOpen(true);
-      // Clean query params so it doesn't reopen on reload
-      navigate("/my-books", { replace: true });
-    }
-  }, [location.search, navigate]);
-
+  
   const resetForm = () => {
     setEditingBook(null);
     setTensach("");
@@ -78,7 +72,39 @@ const MyBooksPage = () => {
     setMoTa("");
     setHinhAnh("");
   };
-
+  
+  const handleImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    
+    if (!file) return;
+    
+    if (!file.type.startsWith("image/")) {
+      e.target.value = "";
+      return toast.error("Vui lòng chọn tệp hình ảnh hợp lệ");
+    }
+    
+    if (file.size > 2 * 1024 * 1024) {
+      e.target.value = "";
+      return toast.error("Dung lượng ảnh tối đa là 2MB");
+    }
+    
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setHinhAnh(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
+  
+  // Handle URL query ?add=true
+  useEffect(() => {
+    const searchParams = new URLSearchParams(location.search);
+    if (searchParams.get("add") === "true") {
+      resetForm();
+      setIsFormOpen(true);
+      // Clean query params so it doesn't reopen on reload
+      navigate("/my-books", { replace: true });
+    }
+  }, [location.search, navigate]);
   const handleOpenEdit = (book) => {
     setEditingBook(book);
     setTensach(book.Tensach);
@@ -284,20 +310,43 @@ const MyBooksPage = () => {
                   />
                 </div>
 
-                {/* Image URL */}
+                {/* Cover image */}
                 <div className="form-control md:col-span-2">
                   <label className="label text-neutral-content/70 text-xs font-semibold uppercase tracking-wider">
-                    Đường dẫn ảnh bìa (URL)
+                    Ảnh bìa sách
                   </label>
-                  <input
-                    type="url"
-                    placeholder="https://example.com/book-cover.jpg"
-                    className="input input-bordered w-full bg-neutral/50 border-neutral-content/10 focus:border-emerald-500 focus:outline-none text-neutral-content rounded-xl"
-                    value={HinhAnh}
-                    onChange={(e) => setHinhAnh(e.target.value)}
-                  />
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <div className="w-28 h-36 rounded-xl overflow-hidden border border-neutral-content/10 bg-neutral/50 flex items-center justify-center shrink-0">
+                      {HinhAnh ? (
+                        <img
+                          src={HinhAnh}
+                          alt="Xem trước ảnh bìa"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <ImagePlus className="w-9 h-9 text-neutral-content/30" />
+                      )}
+                    </div>
+                    <div className="flex-1 space-y-3">
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="file-input file-input-bordered w-full bg-neutral/50 border-neutral-content/10 focus:border-emerald-500 focus:outline-none text-neutral-content rounded-xl"
+                        onChange={handleImageUpload}
+                      />
+                      {HinhAnh && (
+                        <button
+                          type="button"
+                          onClick={() => setHinhAnh("")}
+                          className="btn btn-ghost btn-sm rounded-lg text-neutral-content/60 hover:text-error"
+                        >
+                          Xóa ảnh đã chọn
+                        </button>
+                      )}
+                    </div>
+                  </div>
                   <span className="label-text-alt text-neutral-content/40 mt-1 pl-1">
-                    Để trống nếu muốn sử dụng hình ảnh mặc định của hệ thống.
+                    Chọn ảnh từ máy của bạn. Hệ thống hỗ trợ ảnh tối đa 2MB.
                   </span>
                 </div>
 

@@ -1,10 +1,36 @@
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
-import { BookOpen, RefreshCw, LogOut, User, PlusCircle, Bookmark } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BookOpen, RefreshCw, LogOut, User, PlusCircle, Bookmark, MessageCircle } from "lucide-react";
+import api from "../lib/axios";
 
 const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [unreadCount, setUnreadCount] = useState(0);
+
+  const fetchUnreadCount = async () => {
+    if (!user) {
+      setUnreadCount(0);
+      return;
+    }
+
+    try {
+      const res = await api.get("/messages/unread-count");
+      setUnreadCount(res.data.count || 0);
+    } catch (error) {
+      console.error("Error loading unread messages:", error);
+    }
+  };
+
+  useEffect(() => {
+    fetchUnreadCount();
+
+    if (!user) return;
+
+    const interval = setInterval(fetchUnreadCount, 15000);
+    return () => clearInterval(interval);
+  }, [user]);
 
   const handleLogout = () => {
     logout();
@@ -17,7 +43,7 @@ const Navbar = () => {
         <div className="flex-1">
           <Link to="/" className="flex items-center gap-2 text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 hover:opacity-90 transition">
             <BookOpen className="w-7 h-7 text-emerald-400" />
-            <span>Book<span className="text-teal-400">Loop</span></span>
+            <span>Book<span className="text-teal-400">Swap</span></span>
             <RefreshCw className="w-4 h-4 text-emerald-300 animate-spin-slow ml-1" />
           </Link>
         </div>
@@ -32,6 +58,14 @@ const Navbar = () => {
               <>
                 <Link to="/swaps" className="btn btn-ghost btn-sm text-neutral-content hover:text-emerald-400">
                   Giao dịch
+                </Link>
+                <Link to="/messages" className="btn btn-ghost btn-sm text-neutral-content hover:text-emerald-400 gap-1 relative">
+                  Tin nhắn
+                  {unreadCount > 0 && (
+                    <span className="badge badge-xs bg-emerald-500 border-none text-white absolute -top-1 -right-1">
+                      {unreadCount > 9 ? "9+" : unreadCount}
+                    </span>
+                  )}
                 </Link>
                 <Link to="/my-books" className="btn btn-ghost btn-sm text-neutral-content hover:text-emerald-400">
                   Sách của tôi
@@ -70,11 +104,23 @@ const Navbar = () => {
                   <li className="md:hidden">
                     <Link to="/my-books">Sách của tôi</Link>
                   </li>
+                  <li className="md:hidden">
+                    <Link to="/messages">
+                      Tin nhắn
+                      {unreadCount > 0 && <span className="badge badge-sm bg-emerald-500 border-none text-white">{unreadCount}</span>}
+                    </Link>
+                  </li>
                   <li className="sm:hidden">
                     <Link to="/my-books?add=true" className="text-emerald-400">Đăng sách mới</Link>
                   </li>
                   <li>
                     <Link to="/my-books"><Bookmark className="w-4 h-4" /> Sách đã đăng</Link>
+                  </li>
+                  <li>
+                    <Link to="/profile"><User className="w-4 h-4" /> Hồ sơ cá nhân</Link>
+                  </li>
+                  <li>
+                    <Link to="/messages"><MessageCircle className="w-4 h-4" /> Tin nhắn</Link>
                   </li>
                   <li>
                     <button onClick={handleLogout} className="text-error font-semibold hover:bg-error/10">

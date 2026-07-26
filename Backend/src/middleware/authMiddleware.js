@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import NguoiDung from "../Models/NguoiDung.js";
 
-const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_SECRET = process.env.JWT_SECRET || "default_super_secret_key_123456";
 
 export const protect = async (req, res, next) => {
   let token;

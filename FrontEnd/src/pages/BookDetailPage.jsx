@@ -213,13 +213,22 @@ const BookDetailPage = () => {
                   <span>Sách do bạn đăng</span>
                 </div>
               ) : (
-                <button
-                  onClick={handleOpenSwapModal}
-                  className="btn btn-emerald w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-500 border-none text-white font-bold px-6 py-3 shadow-lg rounded-xl hover:scale-105 transition-transform flex items-center gap-2"
-                >
-                  <ArrowRightLeft className="w-5 h-5" />
-                  Đề xuất đổi sách
-                </button>
+                <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                  <Link
+                    to={user ? `/messages/${book.MaND?._id}` : "/login"}
+                    className="btn btn-ghost w-full sm:w-auto border border-neutral-content/10 text-neutral-content hover:text-emerald-400 rounded-xl flex items-center gap-2"
+                  >
+                    <MessageSquare className="w-5 h-5" />
+                    Nhắn tin
+                  </Link>
+                  <button
+                    onClick={handleOpenSwapModal}
+                    className="btn btn-emerald w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-500 border-none text-white font-bold px-6 py-3 shadow-lg rounded-xl hover:scale-105 transition-transform flex items-center gap-2"
+                  >
+                    <ArrowRightLeft className="w-5 h-5" />
+                    Đề xuất đổi sách
+                  </button>
+                </div>
               )}
             </div>
           </div>

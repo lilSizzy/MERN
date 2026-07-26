@@ -245,6 +245,7 @@ export const sendSwapMessage = async (req, res) => {
     const message = await TinNhan.create({
       MaYeuCau: req.params.id,
       NguoiGui: req.user._id,
+      NguoiNhan: isSender ? swap.NguoiNhan : swap.NguoiGui,
       NoiDung,
     });
 
@@ -273,6 +274,15 @@ export const getSwapMessages = async (req, res) => {
     if (!isSender && !isReceiver) {
       return res.status(403).json({ message: "Bạn không có quyền đọc tin nhắn giao dịch này" });
     }
+
+    await TinNhan.updateMany(
+      {
+        MaYeuCau: req.params.id,
+        NguoiNhan: req.user._id,
+        DaDoc: false,
+      },
+      { DaDoc: true }
+    );
 
     const messages = await TinNhan.find({ MaYeuCau: req.params.id })
       .populate("NguoiGui", "HoTen Email")

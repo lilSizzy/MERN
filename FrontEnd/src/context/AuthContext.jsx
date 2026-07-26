@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, useContext } from "react";
+import { createContext, useState, useEffect, useContext } from "react";
 import api from "../lib/axios";
 
 const AuthContext = createContext();
@@ -76,8 +76,24 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  const updateProfile = async (profileData) => {
+    try {
+      const res = await api.put("/users/profile", profileData);
+      const updatedUser = { ...res.data, token: user?.token };
+      localStorage.setItem("bookloop_user", JSON.stringify(updatedUser));
+      setUser(updatedUser);
+      return { success: true };
+    } catch (error) {
+      console.error("Update profile error", error);
+      return {
+        success: false,
+        message: error.response?.data?.message || "Cập nhật hồ sơ thất bại",
+      };
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateProfile }}>
       {children}
     </AuthContext.Provider>
   );
