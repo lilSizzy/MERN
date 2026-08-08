@@ -8,6 +8,7 @@ import bookRoutes from "./routes/bookRoutes.js";
 import swapRoutes from "./routes/swapRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
+import categoryRoutes from "./routes/categoryRoutes.js";
 import { connectDB } from "./config/db.js";
 import rateLimiter from "./middleware/rateLimiter.js";
 
@@ -29,6 +30,7 @@ app.use("/api/books", bookRoutes);
 app.use("/api/swaps", swapRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/messages", messageRoutes);
+app.use("/api/categories", categoryRoutes);
     
 connectDB().then(() => {
     app.listen(PORT, () => {

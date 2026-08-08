@@ -49,6 +49,7 @@ export const registerUser = async (req, res) => {
         Email: user.Email,
         SDT: user.SDT,
         Diachi: user.Diachi,
+        VaiTro: user.VaiTro,
         token: generateToken(user._id),
       });
     } else {
@@ -85,6 +86,7 @@ export const loginUser = async (req, res) => {
         Email: user.Email,
         SDT: user.SDT,
         Diachi: user.Diachi,
+        VaiTro: user.VaiTro,
         token: generateToken(user._id),
       });
     } else {

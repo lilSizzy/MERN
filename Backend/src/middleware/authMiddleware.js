@@ -35,3 +35,10 @@ export const protect = async (req, res, next) => {
     return res.status(401).json({ message: "Không được phép truy cập, thiếu token" });
   }
 };
+
+export const adminOnly = (req, res, next) => {
+  if (req.user?.VaiTro !== "Admin") {
+    return res.status(403).json({ message: "Bạn không có quyền quản trị" });
+  }
+  next();
+};

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { ArrowLeft, Check, Mail, MapPin, Phone, UserRound } from "lucide-react";
+import { ArrowLeft, Check, LockKeyhole, Mail, MapPin, Phone, UserRound } from "lucide-react";
 import Navbar from "../components/Navbar";
 import { useAuth } from "../context/AuthContext";
 import toast from "react-hot-toast";
@@ -12,6 +12,9 @@ const ProfilePage = () => {
   const [HoTen, setHoTen] = useState("");
   const [SDT, setSDT] = useState("");
   const [Diachi, setDiachi] = useState("");
+  const [Email, setEmail] = useState("");
+  const [MatKhauHienTai, setMatKhauHienTai] = useState("");
+  const [MatKhauMoi, setMatKhauMoi] = useState("");
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -25,6 +28,7 @@ const ProfilePage = () => {
       setHoTen(user.HoTen || "");
       setSDT(user.SDT || "");
       setDiachi(user.Diachi || "");
+      setEmail(user.Email || "");
     }
   }, [user, loading, navigate]);
 
@@ -36,7 +40,7 @@ const ProfilePage = () => {
     }
 
     setSaving(true);
-    const result = await updateProfile({ HoTen, SDT, Diachi });
+    const result = await updateProfile({ HoTen, SDT, Diachi, Email, MatKhauHienTai, MatKhauMoi });
     setSaving(false);
 
     if (result.success) {
@@ -102,9 +106,9 @@ const ProfilePage = () => {
               <label className="label text-neutral-content/70 text-xs font-semibold uppercase tracking-wider">
                 Email
               </label>
-              <label className="input input-bordered bg-neutral/30 border-neutral-content/10 rounded-xl flex items-center gap-2 opacity-80">
+              <label className="input input-bordered bg-neutral/50 border-neutral-content/10 focus-within:border-emerald-500 rounded-xl flex items-center gap-2">
                 <Mail className="w-4 h-4 text-emerald-400" />
-                <input type="email" className="grow" value={user.Email || ""} disabled />
+                <input type="email" className="grow" value={Email} onChange={(e) => setEmail(e.target.value)} required />
               </label>
               <span className="label-text-alt text-neutral-content/40 mt-1">Email dùng để đăng nhập nên không chỉnh sửa tại đây.</span>
             </div>
@@ -135,6 +139,21 @@ const ProfilePage = () => {
                   value={Diachi}
                   onChange={(e) => setDiachi(e.target.value)}
                 />
+              </label>
+            </div>
+
+            <div className="rounded-xl border border-neutral-content/10 bg-neutral/20 p-4 space-y-4">
+              <div>
+                <p className="font-bold">Bảo mật tài khoản</p>
+                <p className="text-xs text-neutral-content/55 mt-1">Nhập mật khẩu hiện tại khi đổi email hoặc đặt mật khẩu mới.</p>
+              </div>
+              <label className="input input-bordered bg-neutral/50 border-neutral-content/10 focus-within:border-emerald-500 rounded-xl flex items-center gap-2">
+                <LockKeyhole className="w-4 h-4 text-emerald-400" />
+                <input type="password" className="grow" value={MatKhauHienTai} onChange={(e) => setMatKhauHienTai(e.target.value)} placeholder="Mật khẩu hiện tại" autoComplete="current-password" />
+              </label>
+              <label className="input input-bordered bg-neutral/50 border-neutral-content/10 focus-within:border-emerald-500 rounded-xl flex items-center gap-2">
+                <LockKeyhole className="w-4 h-4 text-emerald-400" />
+                <input type="password" className="grow" value={MatKhauMoi} onChange={(e) => setMatKhauMoi(e.target.value)} placeholder="Mật khẩu mới (ít nhất 8 ký tự)" minLength="8" autoComplete="new-password" />
               </label>
             </div>
 

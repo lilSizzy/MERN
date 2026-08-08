@@ -30,9 +30,22 @@ const MyBooksPage = () => {
   const [MoTa, setMoTa] = useState("");
   const [HinhAnh, setHinhAnh] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [categoryOptions, setCategoryOptions] = useState([]);
 
   const categories = ["Văn học", "Kinh tế", "Khoa học - Công nghệ", "Kỹ năng sống", "Khác"];
   const conditions = ["Mới 99%", "Mới 95%", "Mới 90%", "Hơi cũ", "Cũ"];
+
+  const fetchCategories = async () => {
+    try {
+      const { data } = await api.get("/categories");
+      const names = data.map((category) => category.Ten);
+      setCategoryOptions(names);
+      setTheLoai((current) => names.includes(current) ? current : (names[0] || ""));
+    } catch (error) {
+      console.error("Error loading categories:", error);
+      toast.error("Không thể tải thể loại sách");
+    }
+  };
 
   // Fetch my books
   const fetchMyBooks = async () => {
@@ -57,6 +70,7 @@ const MyBooksPage = () => {
     if (user) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchMyBooks();
+      fetchCategories();
     }
   }, [user, authLoading, navigate]);
 
@@ -255,7 +269,7 @@ const MyBooksPage = () => {
                     onChange={(e) => setTheLoai(e.target.value)}
                     required
                   >
-                    {categories.map((cat) => (
+                    {(categoryOptions.includes(TheLoai) || !categoryOptions.length ? categoryOptions : [TheLoai, ...categoryOptions]).map((cat) => (
                       <option key={cat} value={cat}>
                         {cat}
                       </option>

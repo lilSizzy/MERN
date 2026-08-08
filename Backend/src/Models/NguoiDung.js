@@ -7,7 +7,8 @@ const NguoiDungSchema = new mongoose.Schema({
   SDT: { type: String },
   Diachi: { type: String },
   NgayDangKy: { type: Date, default: Date.now },
-  TrangThai: { type: String, default: "Hoạt động" }
+  TrangThai: { type: String, default: "Hoạt động", enum: ["Hoạt động", "Khóa"] },
+  VaiTro: { type: String, default: "Người dùng", enum: ["Người dùng", "Admin"] }
 }, { timestamps: true });
 
 export default mongoose.model('Nguoi_dung', NguoiDungSchema);

@@ -8,6 +8,8 @@ import SwapRequestsPage from './pages/SwapRequestsPage';
 import SwapDetailsPage from './pages/SwapDetailsPage';
 import MessagesPage from './pages/MessagesPage';
 import ProfilePage from './pages/ProfilePage';
+import AdminUsersPage from './pages/AdminUsersPage';
+import AdminCategoriesPage from './pages/AdminCategoriesPage';
 
 const App = () => {
   return (    
@@ -24,6 +26,8 @@ const App = () => {
         <Route path="/messages" element={<MessagesPage />} />
         <Route path="/messages/:userId" element={<MessagesPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/admin/users" element={<AdminUsersPage />} />
+        <Route path="/admin/categories" element={<AdminCategoriesPage />} />
       </Routes>
     </div>
   )

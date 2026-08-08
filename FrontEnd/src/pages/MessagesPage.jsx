@@ -25,7 +25,7 @@ const MessagesPage = () => {
   const fetchSidebarData = async () => {
     const [conversationsRes, usersRes] = await Promise.all([
       api.get("/messages/conversations"),
-      api.get("/users"),
+      api.get("/users/directory"),
     ]);
     setConversations(conversationsRes.data);
     setUsers(usersRes.data);

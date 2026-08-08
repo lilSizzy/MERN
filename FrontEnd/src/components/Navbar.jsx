@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { useEffect, useState } from "react";
-import { BookOpen, RefreshCw, LogOut, User, PlusCircle, Bookmark, MessageCircle } from "lucide-react";
+import { BookOpen, RefreshCw, LogOut, User, PlusCircle, Bookmark, MessageCircle, ShieldCheck } from "lucide-react";
 import api from "../lib/axios";
 
 const Navbar = () => {
@@ -95,6 +95,11 @@ const Navbar = () => {
                     Xin chào, {user.HoTen}
                   </li>
                   {/* Mobile navigation links inside menu */}
+                  {user.VaiTro === "Admin" && (
+                    <li>
+                      <Link to="/admin/users"><ShieldCheck className="w-4 h-4" /> Quản lý tài khoản</Link>
+                    </li>
+                  )}
                   <li className="md:hidden">
                     <Link to="/">Trang chủ</Link>
                   </li>
